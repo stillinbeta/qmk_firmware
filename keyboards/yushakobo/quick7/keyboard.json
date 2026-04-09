@@ -7,22 +7,34 @@
         "pid": "0x0002",
         "device_version": "0.0.1"
     },
-    "encoder": {
-        "rotary": [
-            {"pin_a": "D1", "pin_b": "D0"},
-            {"pin_a": "F5", "pin_b": "F6"}
-        ]
-    },
-    "rgblight": {
-        "saturation_steps": 8,
-        "brightness_steps": 8,
-        "led_count": 13,
+    "rgb_matrix": {
+        "driver": "ws2812",
+        "layout": [
+            {"matrix": [0, 0], "x": 0, "y": 0, "flags": 4},
+            {"matrix": [1, 0], "x": 112, "y": 0, "flags": 4},
+            {"matrix": [2, 0], "x": 224, "y": 0, "flags": 4},
+
+
+            {"matrix": [2, 1], "x": 224, "y": 32, "flags": 4},
+            {"matrix": [1, 1], "x": 112, "y": 32, "flags": 4},
+            {"matrix": [0, 1], "x": 0, "y": 32, "flags": 4},
+
+
+            {"matrix": [0, 2], "x": 0, "y": 64, "flags": 4},
+            {"matrix": [1, 2], "x": 112, "y": 64, "flags": 4},
+            {"matrix": [2, 2], "x": 224, "y": 64, "flags": 4},
+
+            {"x": 0, "y": 45, "flags": 2},
+            {"x": 100, "y": 64, "flags": 2},
+            {"x": 130, "y": 64, "flags": 2},
+            {"x": 224, "y": 45, "flags": 2}
+        ],
+        "max_brightness": 100,
         "sleep": true,
         "animations": {
-            "rainbow_mood": true,
-            "christmas": true,
-            "static_gradient": true,
-            "rgb_test": true
+            "cycle_all": true,
+            "cycle_spiral": true,
+            "hue_wave": true
         }
     },
     "ws2812": {
@@ -33,11 +45,11 @@
         "bootmagic": true,
         "command": true,
         "console": true,
-        "encoder": true,
         "extrakey": true,
         "mousekey": false,
         "nkro": false,
-        "rgblight": true
+        "rgb_matrix": true
+        "rgblight": false,
     },
     "qmk": {
         "locking": {
